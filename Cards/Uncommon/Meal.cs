@@ -12,9 +12,9 @@ namespace TheSpawn.Cards.Common;
 
 [Pool(typeof(SpawnCardPool))]
 public class Meal() : SpawnCard(1, CardType.Skill,
-    CardRarity.Common, TargetType.Self)
+    CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2).WithTooltip("RAGE")];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new RageVar(1)];
     public override int CanonicalRageCost => 1;
 
     protected override async Task OnPlay(
@@ -25,12 +25,12 @@ public class Meal() : SpawnCard(1, CardType.Skill,
         foreach (CardModel cardModel in drawnCards)
         {
             if (cardModel.Type == CardType.Skill)
-                await SpawnActions.GainRage(choiceContext, Owner, 1);
+                await SpawnActions.GainRage(choiceContext, this);
         }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars["Rage"].UpgradeValueBy(1);
     }
 }
