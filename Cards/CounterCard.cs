@@ -1,7 +1,6 @@
 ﻿using BaseLib.Extensions;
 using BaseLib.Patches.Localization;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -16,7 +15,6 @@ public abstract class CounterCard(int cost, CardType cardType, CardRarity cardRa
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [CounterCardHoverTip()];
     public bool PlayedFromCounterPile = false;
-    public DamageResult TriggeringDamageResult;
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

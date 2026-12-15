@@ -8,18 +8,18 @@ using TheSpawn.CustomNodes;
 
 namespace TheSpawn.patches;
 
-[HarmonyPatch(typeof(Hook), nameof(Hook.AfterDamageReceived))]
+[HarmonyPatch(typeof(Hook), nameof(Hook.BeforeDamageReceived))]
 internal class CreatureTakeDamageTriggerPatch
 {
     [HarmonyPostfix]
-    public static async Task Postfix(Task __result, Creature target, DamageResult result, Creature? dealer, CardModel? cardSource)
+    public static async Task Postfix(Task __result, Creature target, Creature? dealer, CardModel? cardSource)
     {
         await __result;
         if (!target.IsPlayer)
             return;
         Player player = target.Player;
         CounterPile counterPile = CardPile.Get(CounterPile.Counter, player) as CounterPile;
-        await counterPile.PlayerWasAttacked(dealer, cardSource, result);
+        await counterPile.PlayerWasAttacked(dealer, cardSource);
         
         //if(RageResource._rageCounter.Get())
     }

@@ -15,7 +15,6 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
-using TheSpawn.Cards;
 using TheSpawn.Code.Character;
 
 namespace TheSpawn.CustomNodes;
@@ -57,15 +56,22 @@ public class CounterPile : CustomPile
             return Vector2.Zero;
         return localTargetPosition;
     }
+    
+    public void AddInternal(CardModel card, int index = -1, bool silent = false)
+    {
+        //MainFile.Logger.Info("Adding Counter Pile");
+        base.AddInternal(card);
+    }
+    
 
-    public async Task PlayerWasAttacked(Creature? dealer, CardModel? cardSource, DamageResult result)
+    public async Task PlayerWasAttacked(Creature? dealer, CardModel? cardSource)
     {
         if (dealer == null)
             return;
-		await TriggerMostRecentCardInPile(dealer, cardSource, result);
+		await TriggerMostRecentCardInPile(dealer, cardSource);
     }
 
-    public async Task TriggerMostRecentCardInPile(Creature? dealer, CardModel? cardSource, DamageResult result)
+    public async Task TriggerMostRecentCardInPile(Creature? dealer, CardModel? cardSource)
     {
         if (Cards == null)
             return;
@@ -104,9 +110,6 @@ public class CounterPile : CustomPile
             MainFile.Logger.Info(s);
             dealer = player.RunState.Rng.CombatTargets.NextItem<Creature>((IEnumerable<Creature>) validTargets);
         }
-
-        if (cardToPlay is CounterCard counterCard)
-            counterCard.TriggeringDamageResult = result;
         await CardCmd.AutoPlay(new BlockingPlayerChoiceContext(), cardToPlay, dealer, CounterPlay);
         _currentlyPlayedCard = null;
     }
