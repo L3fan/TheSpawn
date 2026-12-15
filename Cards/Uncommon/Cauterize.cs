@@ -29,6 +29,6 @@ public class Cauterize() : CounterCard(1, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Rage"].UpgradeValueBy(2m);
+        DynamicVars["Rage"].UpgradeValueBy(3m);
     }
 }

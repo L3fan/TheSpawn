@@ -11,7 +11,7 @@
   "THESPAWN-MANIFEST_ANGER.description": "Add a [gold]Burn[/gold] to your [gold]Hand[/gold].\nGain {Rage:diff()} [gold]Rage[/gold].",
   "THESPAWN-MANIFEST_ANGER.title": "Manifest Anger",
   
-  "THESPAWN-SWEEPING_FIRE.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies. If you spent [gold]Rage[/gold], deal {ExtraDamage:diff()} more damage.",
+  "THESPAWN-SWEEPING_FIRE.description": "Deal {CalculationBase:diff()} damage to ALL enemies. If you spent [gold]Rage[/gold], deal {ExtraDamage:diff()} more damage.{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
   "THESPAWN-SWEEPING_FIRE.title": "Sweeping Fire",
 
   "THESPAWN-CAUTERIZE.description": "[gold]Counter[/gold]: Gain {Rage:diff()} [gold]Rage[/gold].",
@@ -129,5 +129,14 @@
   "THESPAWN-HEAT_RESISTANCE.title": "Heat Resistance",
 
   "THESPAWN-SEARING_RAGE.description": "Gain {Rage:diff()} [gold]Rage[/gold].\nAdd a [gold]Burn[/gold] to your Hand and [gold]Draw Pile[/gold].",
-  "THESPAWN-SEARING_RAGE.title": "Searing Rage"
+  "THESPAWN-SEARING_RAGE.title": "Searing Rage",
+
+  "THESPAWN-ASHES_TO_ASHES.description": "Deal {ExtraDamage:diff()} damage for every [gold]Burn[/gold] in your [gold]Exhaust Pile[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
+  "THESPAWN-ASHES_TO_ASHES.title": "Ashes To Ashes",
+  
+  "THESPAWN-BLACK_GLASS.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Counter[/gold]: Deal {Damage:diff()} damage. Add this card to your hand.",
+  "THESPAWN-BLACK_GLASS.title": "Black Glass",
+
+  "THESPAWN-VENGEFUL_STRIKE.description": "Gain {Rage:diff()} [gold]Rage[/gold].\n[gold]Counter[/gold]: Deal {Damage:diff()} damage. If the enemy's attack broke [gold]Block[/gold] attack twice.",
+  "THESPAWN-VENGEFUL_STRIKE.title": "Vengeful Strike"
 }
